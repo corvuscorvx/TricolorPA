@@ -103,7 +103,6 @@ def main_page(browser, base_url):
 def main_page_prepared(browser, base_url):
     """Главная страница без поп-апов принятия кук и ГЕО"""
     clean_url = base_url.rstrip("/")
-
     browser.driver.get(f"{clean_url}/favicon.ico")
 
     browser.driver.add_cookie({
@@ -113,14 +112,9 @@ def main_page_prepared(browser, base_url):
         "path": "/"
     })
 
-    browser.driver.add_cookie({
-        "name": "REGION[ID]",
-        "value": "12",
-        "domain": ".tricolor.ru",
-        "path": "/"
-    })
-
     browser.driver.get(clean_url)
+    page = MainPage(browser)
+    page.header.confirm_auto_geo()
     return MainPage(browser)
 
 
