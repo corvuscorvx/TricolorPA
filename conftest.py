@@ -94,11 +94,36 @@ def browser(driver):
 
 @pytest.fixture(scope="function")
 def main_page(browser, base_url):
+    """Главная страница с поп-апами кук и ГЕО"""
     browser.driver.get(f"{base_url}")
+    return MainPage(browser)
+
+
+@pytest.fixture(scope="function")
+def main_page_prepared(browser, base_url):
+    """Главная страница без поп-апов принятия кук и ГЕО"""
+    clean_url = base_url.rstrip("/")
+
+    browser.driver.get(f"{clean_url}/favicon.ico")
+
+    browser.driver.add_cookie({
+        "name": "cookie_success",
+        "value": "yes",
+        "domain": "www.tricolor.ru",
+        "path": "/"
+    })
+
+    browser.driver.add_cookie({
+        "name": "REGION[ID]",
+        "value": "12",
+        "domain": ".tricolor.ru",
+        "path": "/"
+    })
+
+    browser.driver.get(clean_url)
     return MainPage(browser)
 
 
 @pytest.fixture(scope="function")
 def search_page(browser):
     return SearchPage(browser)
-

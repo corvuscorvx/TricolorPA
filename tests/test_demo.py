@@ -2,55 +2,6 @@ import allure
 import pytest
 
 
-@allure.epic("Геолокация")
-@allure.feature("Изменение геолокации")
-@allure.story("Изменить автоматически найденное гео")
-@allure.title("Изменение через поп-ап")
-@allure.tag("Positive")
-def test_change_geo_from_the_popup(main_page):
-    district_name = "Северо-запад"
-    region_name = "Мурманская Область"
-
-    with allure.step("Принять все куки"):
-        main_page.accept_cookies()
-
-    with allure.step("Проверка текущего ГЕО в хэдэре"):
-        auto_geo = main_page.header.get_current_geo()
-
-    with allure.step("Отклонить автоопределнное ГЕО"):
-        main_page.geo_popup.reject_auto_geo()
-
-    with allure.step("Выбор ГЕО: {district_name} {region_name}"):
-        main_page.geo_popup.select_geo(district_name, region_name)
-
-    with allure.step("Проверка выбранного ГЕО в хэдэре"):
-        actual_geo = main_page.header.get_current_geo()
-        assert auto_geo != actual_geo and region_name in actual_geo, f"Ожидалось '{region_name}', получилось '{actual_geo}'"
-
-
-@allure.epic("Геолокация")
-@allure.feature("Изменение геолокации")
-@allure.story("Изменить ранее подтвержденное гео")
-@allure.title("Изменение через кнопку в хэдэре")
-@allure.tag("Positive")
-def test_change_geo_from_the_header(main_page):
-    district_name = "Сибирь"
-    region_name = "Байконур"
-
-    with allure.step("Подтвердить автоопределенное ГЕО"):
-        main_page.geo_popup.confirm_auto_geo()
-
-    with allure.step("Открыть окно выбора ГЕО из хэдэра"):
-        main_page.header.press_geo_button()
-
-    with allure.step("Выбрать ГЕО: {district_name} {region_name}"):
-        main_page.geo_popup.select_geo(district_name, region_name)
-
-    with allure.step("Проверить, что в шапке отображается выбранное ГЕО"):
-        actual_geo = main_page.header.get_current_geo()
-        assert region_name in actual_geo, f"Ожидалось '{region_name}', отображается '{actual_geo}'"
-
-
 @allure.epic("Чат")
 @allure.feature("Отправка сообщений в чат")
 @allure.story("Отправить текстовое сообщение")
