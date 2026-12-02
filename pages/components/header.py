@@ -7,12 +7,14 @@ from pages.components.search_in_header import SearchInHeader
 
 class Header:
     GEO_POPUP = (By.CSS_SELECTOR, '.header__geo-notice')
+    GEO_SUBMIT_BUTTON = (By.CSS_SELECTOR, '.header__geo-notice a.btn._blue')
+    GEO_REJECT_BUTTON = (By.CSS_SELECTOR, '.header__geo-notice a.btn._white_bg')
+
     GEO_BUTTON = (By.CSS_SELECTOR, '.header__geo-btn')
     HELP_BUTTON = (By.CSS_SELECTOR, '.header__help')
     SEARCH_BUTTON = (By.CSS_SELECTOR, '.header__search')
-    GEO_CORRECT_BUTTON = (By.CSS_SELECTOR, '.header__geo-notice a.btn._blue')
     ONLINE_CINEMA_BUTTON = (By.CSS_SELECTOR, '.header ._online-kino a')
-    GEO_INCORRECT_BUTTON = (By.CSS_SELECTOR, '.header__geo-notice a.btn._white_bg')
+
 
     def __init__(self, browser: Browser):
         self.browser = browser
@@ -24,12 +26,12 @@ class Header:
 
     @allure.step('Согласиться с автоопределением ГЕО')
     def confirm_auto_geo(self) -> None:
-        self.browser.click_element(self.GEO_CORRECT_BUTTON)
+        self.browser.click_element(self.GEO_SUBMIT_BUTTON)
         self.browser.wait_for_element_invisible(self.GEO_POPUP)
 
     @allure.step('Не соглашаться с автоопределением ГЕО')
     def reject_auto_geo(self) -> None:
-        self.browser.click_element(self.GEO_INCORRECT_BUTTON)
+        self.browser.click_element(self.GEO_REJECT_BUTTON)
         self.browser.wait_for_element_invisible(self.GEO_POPUP)
 
     @allure.step('Нажать кнопку "Помощь"')
