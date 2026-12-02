@@ -1,6 +1,7 @@
 import allure
 import pytest
 
+
 # TODO: вынести id в env
 @allure.epic("Частным клиентам")
 @allure.feature("Оплата подписок")
@@ -11,7 +12,7 @@ import pytest
     311308601822,
     34044900404702
 ],
-    ids=["12", "14"])
+                         ids=["12", "14"])
 def test_pay_service_valid_id(main_page_prepared, valid_id):
     with allure.step('Открыть таб "Оплата услуг"'):
         main_page_prepared.select_pay_tab()
@@ -38,11 +39,11 @@ def test_pay_service_valid_id(main_page_prepared, valid_id):
 @allure.tag("Negative")
 @pytest.mark.parametrize("invalid_id, expected_error", [
     (12345678912340, "Неверный ID"),
-    ("" , "Введите ID"),
+    ("", "Введите ID"),
     (12345678912, "Неверный ID"),
     (1234567890123, "Неверный ID")
 ],
-    ids=["non_existent_id", "empty_id", "11_digits", "13_digits"])
+                         ids=["non_existent_id", "empty_id", "11_digits", "13_digits"])
 def test_pay_service_invalid_id(main_page_prepared, invalid_id, expected_error):
     with allure.step('Открыть таб "Оплата услуг"'):
         main_page_prepared.select_pay_tab()
@@ -58,7 +59,6 @@ def test_pay_service_invalid_id(main_page_prepared, invalid_id, expected_error):
         assert expected_error in actual_error, f"Ожидали сообщение '{expected_error}', но получили: '{actual_error}'"
 
 
-
 @allure.epic("Частным клиентам")
 @allure.feature("Оплата подписок")
 @allure.story("Оплатить подписки по Триколор ID")
@@ -69,7 +69,7 @@ def test_pay_service_invalid_id(main_page_prepared, invalid_id, expected_error):
     ("123456789012345", "12345678901234"),
     ("123abc456!@#", "123456")
 ],
-    ids=["letters_and_symbols", "15_digits", "mixed_input"])
+                         ids=["letters_and_symbols", "15_digits", "mixed_input"])
 def test_pay_field_mask_restrictions(main_page_prepared, raw_input, expected_value):
     with allure.step('Открыть таб "Оплата услуг"'):
         main_page_prepared.select_pay_tab()
@@ -91,7 +91,7 @@ def test_pay_field_mask_restrictions(main_page_prepared, raw_input, expected_val
     311308601822,
     34044900404702
 ],
-    ids=["12", "14"])
+                         ids=["12", "14"])
 def test_check_subscriptions_by_id(main_page_prepared, valid_id):
     expected_result = "Результат проверки"
 
@@ -116,11 +116,11 @@ def test_check_subscriptions_by_id(main_page_prepared, valid_id):
 @allure.tag("Negative")
 @pytest.mark.parametrize("invalid_id, expected_error", [
     (12765876912340, "Неверный ID"),
-    ("" , "Введите ID"),
+    ("", "Введите ID"),
     (12347345212, "Неверный ID"),
     (1239286490123, "Неверный ID")
 ],
-    ids=["non_existent_id", "empty_id", "11_digits", "13_digits"])
+                         ids=["non_existent_id", "empty_id", "11_digits", "13_digits"])
 def test_check_subscriptions_invalid_id(main_page_prepared, invalid_id, expected_error):
     with allure.step('Открыть таб "Проверка подписок"'):
         main_page_prepared.select_check_tab()
@@ -136,7 +136,6 @@ def test_check_subscriptions_invalid_id(main_page_prepared, invalid_id, expected
         assert expected_error in actual_error, f"Ожидали сообщение '{expected_error}', но получили: '{actual_error}'"
 
 
-
 @allure.epic("Частным клиентам")
 @allure.feature("Проверка подписок")
 @allure.story("Посмотреть подписки по Триколор ID")
@@ -147,7 +146,7 @@ def test_check_subscriptions_invalid_id(main_page_prepared, invalid_id, expected
     ("456789123012345", "45678912301234"),
     ("56!@#123abc4", "561234")
 ],
-    ids=["letters_and_symbols", "15_digits", "mixed_input"])
+                         ids=["letters_and_symbols", "15_digits", "mixed_input"])
 def test_check_field_mask_restrictions(main_page_prepared, raw_input, expected_value):
     with allure.step('Открыть таб "Проверка подписок"'):
         main_page_prepared.select_check_tab()
@@ -158,8 +157,6 @@ def test_check_field_mask_restrictions(main_page_prepared, raw_input, expected_v
     with allure.step(f'Проверить, что в поле отображается "{expected_value}"'):
         actual_value = main_page_prepared.get_check_field_value()
         assert actual_value == expected_value, f"Ожидалось '{expected_value}', но в поле '{actual_value}'"
-
-
 
 # @allure.epic("Навигация")
 # @allure.feature("Онлайн-кинотеатр")

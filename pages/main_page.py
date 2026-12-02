@@ -19,8 +19,6 @@ class MainPage(BasePage):
     CHECK_ERROR_AREA = (By.CSS_SELECTOR, '[data-id="check"] .form-item__error')
     CHECK_SUBMIT_BUTTON = (By.CSS_SELECTOR, '[data-id="check"] button[type="submit"]')
 
-
-
     def scroll_to_id_area(self) -> None:
         self.browser.scroll_to_element(self.ID_AREA)
 
