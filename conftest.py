@@ -75,7 +75,6 @@ def driver(request):
     )
 
     driver.set_window_size(int(width), int(height))
-    driver.implicitly_wait(5)
 
     yield driver
 
@@ -93,14 +92,14 @@ def browser(driver):
 
 
 @pytest.fixture(scope="function")
-def main_page(browser, base_url):
+def main_page(browser, base_url) -> MainPage:
     """Главная страница с поп-апами кук и ГЕО"""
     browser.driver.get(f"{base_url}")
     return MainPage(browser)
 
 
 @pytest.fixture(scope="function")
-def main_page_prepared(browser, base_url):
+def main_page_prepared(browser, base_url) -> MainPage:
     """Главная страница без поп-апов принятия кук и ГЕО"""
     clean_url = base_url.rstrip("/")
     browser.driver.get(f"{clean_url}/favicon.ico")
@@ -115,7 +114,7 @@ def main_page_prepared(browser, base_url):
     browser.driver.get(clean_url)
     page = MainPage(browser)
     page.header.confirm_auto_geo()
-    return MainPage(browser)
+    return page
 
 
 @pytest.fixture(scope="function")

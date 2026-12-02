@@ -24,15 +24,20 @@ class Browser:
         element = self.wait_for_element_clickable(locator)
         element.click()
 
-    def send_keys_to_element(self, locator, text: str | int) -> None:
+    def send_keys_to_element(self, locator: Tuple[str, str], text: str | int) -> None:
         text_to_send = str(text)
-        element = self.wait_for_element_visible(locator)
+        element = self.wait_for_element_clickable(locator)
+        element.click()
         element.clear()
         element.send_keys(text_to_send)
 
     def get_text(self, locator: Tuple[str, str]) -> str:
         element = self.wait_for_element_visible(locator)
         return element.text
+
+    def get_attribute(self, locator: Tuple[str, str], attribute: str) -> str:
+        element = self.wait_for_element_visible(locator)
+        return element.get_attribute(attribute) or ""
 
     def scroll_to_element(self, locator: Tuple[str, str]):
         element = self.wait.until(ec.presence_of_element_located(locator))
@@ -42,8 +47,9 @@ class Browser:
     def get_current_url(self) -> str:
         return self.driver.current_url
 
-    def wait_for_url_in_new_tab(self, url_part: str) -> bool:
-        self.wait.until(lambda driver: len(driver.window_handles) > 1)
-        new_window = self.driver.window_handles[-1]
-        self.driver.switch_to.window(new_window)
-        return bool(self.wait.until(ec.url_contains(url_part)))
+    def switch_to_new_tab(self) -> None:
+        self.wait.until(ec.number_of_windows_to_be(2))
+        self.driver.switch_to.window(self.driver.window_handles[-1])
+
+    def wait_for_url_contains(self, url_part: str) -> None:
+        self.wait.until(ec.url_contains(url_part))
