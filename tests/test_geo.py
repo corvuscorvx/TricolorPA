@@ -70,7 +70,7 @@ def test_select_geo_by_district(main_page_prepared):
         main_page_prepared.header.press_geo_button()
         main_page_prepared.geo_modal.wait_visible_modal()
 
-    with allure.step("Выбор ГЕО: {district_name} {region_name}"):
+    with allure.step(f"Выбор ГЕО: {district_name} {region_name}"):
         main_page_prepared.geo_modal.select_geo_by_district(district_name, region_name)
 
     with allure.step("Проверить, что в хэдэре отображается выбранное ГЕО"):

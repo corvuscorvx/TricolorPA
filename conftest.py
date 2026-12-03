@@ -12,6 +12,7 @@ from pages.search_page import SearchPage
 
 load_dotenv()
 
+# TODO: добавить проверку, если запуск происходит без .env
 
 def pytest_addoption(parser):
     parser.addoption(
@@ -95,7 +96,7 @@ def browser(driver):
 @pytest.fixture(scope="function")
 def main_page(browser, base_url) -> MainPage:
     """Главная страница с поп-апами кук и ГЕО"""
-    browser.driver.get(f"{base_url}")
+    browser.driver.get(base_url)
     return MainPage(browser)
 
 

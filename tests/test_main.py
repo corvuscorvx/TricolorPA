@@ -23,7 +23,7 @@ def test_pay_service_valid_id(main_page_prepared, valid_id):
     with allure.step('Нажать кнопку "Продолжить"'):
         main_page_prepared.click_pay_submit_button()
 
-    with allure.step('Проверить переход на странцу оплаты'):
+    with allure.step('Проверить переход на страницу оплаты'):
         url = "pay.tricolor.ru"
         main_page_prepared.switch_to_new_tab()
         main_page_prepared.wait_for_url_contains(url)
