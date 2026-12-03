@@ -2,6 +2,7 @@ from typing import Tuple
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as ec
+from selenium.webdriver.common.action_chains import ActionChains
 
 
 class Browser:
@@ -53,3 +54,7 @@ class Browser:
 
     def wait_for_url_contains(self, url_part: str) -> None:
         self.wait.until(ec.url_contains(url_part))
+
+    def hover_element(self, locator: Tuple[str, str]) -> None:
+        element = self.wait_for_element_visible(locator)
+        ActionChains(self.driver).move_to_element(element).perform()

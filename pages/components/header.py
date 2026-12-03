@@ -1,5 +1,6 @@
 import allure
 from selenium.webdriver.common.by import By
+from typing import Tuple
 
 from core.browser import Browser
 from pages.components.search_in_header import SearchInHeader
@@ -9,6 +10,11 @@ class Header:
     GEO_POPUP = (By.CSS_SELECTOR, '.header__geo-notice')
     GEO_SUBMIT_BUTTON = (By.CSS_SELECTOR, '.header__geo-notice a.btn._blue')
     GEO_REJECT_BUTTON = (By.CSS_SELECTOR, '.header__geo-notice a.btn._white_bg')
+
+    LINK_PARTNERS = (By.CSS_SELECTOR, '.header__top-menu [href*="partners"]')
+    DROPDOWN_MORE = (By.CSS_SELECTOR, '.header__top-menu .item:has([href*="contacts"]) .sub-head')
+    DROPDOWN_BUSINESS = (By.CSS_SELECTOR, '.header__top-menu .item:has([href*="b2b"]) .sub-head')
+    LINK_PRIVATE_CLIENTS = (By.CSS_SELECTOR, '.header__top-menu > .item:first-child .link')
 
     GEO_BUTTON = (By.CSS_SELECTOR, '.header__geo-btn')
     HELP_BUTTON = (By.CSS_SELECTOR, '.header__help')
@@ -49,3 +55,13 @@ class Header:
     @allure.step('Нажать кнопку "ГЕО" из хэдэра')
     def press_geo_button(self) -> None:
         self.browser.click_element(self.GEO_BUTTON)
+
+    @allure.step('Нажать ссылку "Партнерам"')
+    def click_partners_link(self) -> None:
+        self.browser.click_element(self.LINK_PARTNERS)
+
+    @allure.step('Выбрать пункт меню со ссылкой "{href_part}" из выпадающего списка')
+    def select_top_menu_dropdown_item(self, dropdown_locator: Tuple[str, str], href_part: str) -> None:
+        self.browser.hover_element(dropdown_locator)
+        item_locator = (By.CSS_SELECTOR, f'.header__top-menu [href*="{href_part}"]')
+        self.browser.click_element(item_locator)

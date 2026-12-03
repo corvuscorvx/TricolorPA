@@ -51,6 +51,7 @@ def driver(request):
     options = ChromeOptions()
     width, height = window_size.split("*")
     options.add_argument(f"--window-size={width},{height}")
+    options.page_load_strategy = "eager"
 
     selenoid_capabilities = {
         "browserName": browser,
